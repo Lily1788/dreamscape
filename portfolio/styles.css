@@ -81,3 +81,6 @@ main{overflow-x:clip}
 .viewport-reveal [data-scroll-reveal].is-waiting{opacity:0}
 .viewport-reveal [data-scroll-reveal]:focus-within{opacity:1}
 @media(prefers-reduced-motion:reduce){.viewport-reveal [data-scroll-reveal].is-waiting{opacity:1}}
+
+/* V3 cover opening uses independent viewport-triggered opacity and translate. */
+.hero header,.hero .intro,.hero .pet,.hero .cover{backface-visibility:hidden}

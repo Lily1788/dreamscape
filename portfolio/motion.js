@@ -40,11 +40,11 @@ setInterval(() => {
   setTimeout(() => { sprite.src = idle; }, pose.duration);
 }, 3200);
 
-// V2: each content block reveals when it actually reaches the visible screen.
+// V3: special cover opening plus V2 individual viewport-triggered reveals.
 if (typeof Element.prototype.animate === 'function') {
   // Never animate a parent and its children together: long mobile chapters
   // keep their lower cards armed until those cards individually enter view.
-  const selector = '.scene .copy, .scene .browser-shot, .scene .shot, .scene .feature-grid article, .scene .gesture-guide';
+  const selector = '.hero header, .hero .intro, .hero .pet, .hero .cover, .scene .copy, .scene .browser-shot, .scene .shot, .scene .feature-grid article, .scene .gesture-guide';
   const targets = [...document.querySelectorAll(selector)];
   const states = new Map(targets.map(el => [el, {phase:'waiting', animation:null}]));
   const mobile = matchMedia('(max-width:760px)');
@@ -63,6 +63,19 @@ if (typeof Element.prototype.animate === 'function') {
     const siblings = [...el.parentElement.children].filter(node => states.has(node));
     const index = Math.max(0, siblings.indexOf(el));
     const narrow = mobile.matches;
+    // V3 cover opening: objects converge from distinct directions, no rotation or scaling.
+    if (el.closest('.hero')) {
+      const hx = narrow ? 30 : 52;
+      const hy = narrow ? 38 : 58;
+      if (el.matches('header')) return [0,-(narrow ? 12 : 18)];
+      if (el.matches('.intro')) return [-hx,hy*.55];
+      if (el.matches('.pet')) return [hx,-hy*.60];
+      if (el.matches('.cover.diary')) return [-hx,0];
+      if (el.matches('.cover.music')) return [hx,0];
+      if (el.matches('.cover.motion')) return [-hx*.80,hy*.80];
+      if (el.matches('.cover.dream')) return [hx*.80,hy*.80];
+      if (el.matches('.cover.love')) return [0,hy];
+    }
     const horizontal = narrow ? 18 : 38;
     const vertical = narrow ? 36 : 54;
     if (el.classList.contains('copy')) return [el.closest('.music,.love') && !narrow ? 0 : -horizontal, el.closest('.music,.love') && !narrow ? vertical : 0];
@@ -80,7 +93,8 @@ if (typeof Element.prototype.animate === 'function') {
     el.classList.remove('is-waiting');
     if (reducedMotion.matches) return;
     const [x,y] = direction(el);
-    const duration = el.classList.contains('copy') ? 1250 : 1150;
+    const opening = !!el.closest('.hero');
+    const duration = opening ? (el.matches('header') ? 850 : el.matches('.cover') ? 1150 : 1200) : el.classList.contains('copy') ? 1250 : 1150;
     // Independent translate preserves static image tilts and press feedback.
     // No animated scaling, rotation, or liquid distortion.
     state.animation = el.animate([
@@ -110,12 +124,22 @@ if (typeof Element.prototype.animate === 'function') {
     }
     entering.sort((a,b)=>Math.abs(a.rect.top-b.rect.top)<12 ? a.rect.left-b.rect.left : a.rect.top-b.rect.top);
     const batches=new Map();
+    // Only items visible in this scan are staged. Cards further below the fold
+    // remain hidden and armed until the visitor scrolls to them.
+    const openingIntro = entering.some(({el})=>el.matches('.hero .intro,.hero .pet'));
+    const openingCards = entering.filter(({el})=>el.matches('.hero .cover'));
     for (const {el} of entering) {
       const parent=el.parentElement;
       const index=batches.get(parent)||0;
       batches.set(parent,index+1);
       // Only stagger items already visible together; never start unseen cards.
-      reveal(el,Math.min(index*145,290));
+      if (el.matches('.hero header')) reveal(el,0);
+      else if (el.matches('.hero .intro')) reveal(el,90);
+      else if (el.matches('.hero .pet')) reveal(el,180);
+      else if (el.matches('.hero .cover')) {
+        const n=openingCards.findIndex(item=>item.el===el);
+        reveal(el,(openingIntro?350:0)+Math.min(n*(mobile.matches?110:130),520));
+      } else reveal(el,Math.min(index*145,290));
     }
   }
   function schedule() {
