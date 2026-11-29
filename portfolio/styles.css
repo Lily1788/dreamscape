@@ -81,3 +81,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #906184;outline-offset:4p
 .real-cover-pair{display:flex;width:100%;gap:5px;justify-content:center;overflow:hidden}
 .cover.music .thumb .real-cover-pair img{width:calc(50% - 3px);height:auto;object-fit:cover;object-position:center 18%;min-height:100%}
 @media(prefers-reduced-motion:reduce){.animated .scene.visible .reveal{animation:none!important}.cover:active,.action:active,.pet:active,.next:active,.close:active,.browser-shot:active,.scene .shot:active{translate:none;scale:1}}
+
+/* Individual content groups enter only once, when actually approaching the viewport. */
+.animated .scene .reveal.awaiting{opacity:0;transform:translateY(32px) scale(.985,.97)}
+.animated .scene .reveal.flow-in{animation:fluid-rise .88s cubic-bezier(.22,.75,.25,1) both;transform-origin:50% 85%}
+@media(prefers-reduced-motion:reduce){.animated .scene .reveal.awaiting{opacity:1;transform:none}.animated .scene .reveal.flow-in{animation:none!important}}
