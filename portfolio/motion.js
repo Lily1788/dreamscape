@@ -40,37 +40,20 @@ setInterval(() => {
   setTimeout(() => { sprite.src = idle; }, pose.duration);
 }, 3200);
 
-// Original chapter-level reveal, with a tiny varied liquid finish.
+// V1: repeat the original fade-and-rise with staggered card entry.
 if ('IntersectionObserver' in window) {
   const scenes = [...document.querySelectorAll('.scene')];
-  const variants = [[1.0015,.9992,-.055],[.9993,1.0015,.045],[1.0012,.9994,.05],[.9992,1.0013,-.04],[1.0011,.9993,.06],[.9994,1.0012,-.05]];
-  const previous = new WeakMap();
-  function vary(el) {
-    const choices = variants.map((_,i)=>i).filter(i=>i!==previous.get(el));
-    const pick = choices[Math.floor(Math.random()*choices.length)];
-    previous.set(el,pick);
-    const [sx,sy,angle] = variants[pick];
-    const strength = 1;
-    const dx = (sx-1)*strength, dy = (sy-1)*strength, tilt = angle*strength;
-    el.style.setProperty('--fluid-stretch', `${1+dx} ${1+dy}`);
-    el.style.setProperty('--fluid-tilt', `${tilt}deg`);
-    el.style.setProperty('--fluid-recoil', `${1-dx*.42} ${1-dy*.42}`);
-    el.style.setProperty('--fluid-reverse', `${-tilt*.42}deg`);
-  }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const scene = entry.target;
       if (!entry.isIntersecting || entry.intersectionRatio === 0) {
-        scene.classList.remove('visible');
-        continue;
+        entry.target.classList.remove('visible');
+      } else if (entry.intersectionRatio >= .16) {
+        entry.target.classList.add('visible');
       }
-      if (scene.classList.contains('visible')) continue;
-      scene.querySelectorAll('.scrapbook .shot, .feature-grid article, .filmstrip .shot, .love-gallery .shot, .lunaxy-showcase .shot, .love-preview .shot, .love-preview figure').forEach(vary);
-      scene.classList.add('visible');
     }
   }, {threshold: [0,.16]});
   document.body.classList.add('animated');
-  scenes.forEach(scene=>observer.observe(scene));
+  scenes.forEach(scene => observer.observe(scene));
 }
 
 const tabs = document.querySelectorAll('.tabs button');
