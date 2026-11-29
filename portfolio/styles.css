@@ -76,9 +76,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #906184;outline-offset:4p
 @media(prefers-reduced-motion:reduce){.animated .scene.visible .reveal{animation:none!important}.cover:active,.action:active,.pet:active,.next:active,.close:active,.browser-shot:active,.scene .shot:active{translate:none;scale:1}}
 
 
-/* V1: pure fade-and-rise, followed by staggered entry; no liquid deformation. */
-@keyframes arrive{
-  from{opacity:0;translate:0 30px}
-  to{opacity:1;translate:0 0}
-}
-@media(prefers-reduced-motion:reduce){.animated .scene .reveal{opacity:1;transform:none;animation:none!important}}
+/* V2: viewport-based entry, no parent/child animation overlap. */
+main{overflow-x:clip}
+.viewport-reveal [data-scroll-reveal].is-waiting{opacity:0}
+.viewport-reveal [data-scroll-reveal]:focus-within{opacity:1}
+@media(prefers-reduced-motion:reduce){.viewport-reveal [data-scroll-reveal].is-waiting{opacity:1}}
