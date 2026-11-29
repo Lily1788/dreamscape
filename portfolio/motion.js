@@ -40,71 +40,37 @@ setInterval(() => {
   setTimeout(() => { sprite.src = idle; }, pose.duration);
 }, 3200);
 
-// Repeat the original upward reveal on every genuine viewport re-entry.
-// A second, wider observer rearms each group only after it has left the
-// viewport by a safe margin, so elastic movement cannot retrigger itself.
-if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
-  const groups = [...document.querySelectorAll('.hero .intro, .hero .pet, .hero .covers, .scene .reveal')];
-  const states = new Map(groups.map((el, index) => [el, {
-    armed: true, animation: null, lastVariant: -1, index
-  }]));
-  const variants = [
-    {x: -7, tilt: -1.35, sx: 1.033, sy: .979},
-    {x: 6, tilt: 1.15, sx: .975, sy: 1.045},
-    {x: 5, tilt: -1.10, sx: 1.039, sy: .981},
-    {x: -5, tilt: 1.45, sx: .980, sy: 1.038},
-    {x: 8, tilt: .85, sx: 1.024, sy: .972},
-    {x: -6, tilt: -.95, sx: .974, sy: 1.040}
-  ];
-  function replay(el) {
-    const state = states.get(el);
-    if (!state.armed || reducedMotion.matches) return;
-    state.armed = false;
-    if (state.animation) state.animation.cancel();
-    const candidates = variants.map((_, i) => i).filter(i => i !== state.lastVariant);
-    const variant = candidates[Math.floor(Math.random() * candidates.length)];
-    state.lastVariant = variant;
-    const {x, tilt, sx, sy} = variants[variant];
-    const frame = (offset, opacity, tx, ty, rotation, scaleX, scaleY, easing) => ({
-      offset, opacity, easing,
-      transform: `translate3d(${tx}px,${ty}px,0) rotate(${rotation}deg) scale(${scaleX},${scaleY})`
-    });
-    state.animation = el.animate([
-      frame(0, .20, 0, 54, 0, .97, .97, 'cubic-bezier(.18,.67,.25,1)'),
-      frame(.37, 1, x*.20, 3, tilt*.12, .998, 1.008, 'ease-out'),
-      frame(.54, 1, x, -6, tilt, sx, sy, 'ease-in-out'),
-      frame(.69, 1, -x*.52, 3, -tilt*.55, 1-(sx-1)*.52, 1-(sy-1)*.52, 'ease-in-out'),
-      frame(.82, 1, x*.24, -1.6, tilt*.25, 1+(sx-1)*.25, 1+(sy-1)*.25, 'ease-in-out'),
-      frame(.92, 1, -x*.08, .5, -tilt*.09, 1-(sx-1)*.08, 1-(sy-1)*.08, 'ease-out'),
-      frame(1, 1, 0, 0, 0, 1, 1, 'linear')
-    ], {
-      duration: 1050 + (state.index % 3)*55,
-      delay: (state.index % 3)*45,
-      fill: 'backwards'
-    });
+// Original chapter-level reveal, with a tiny varied liquid finish.
+if ('IntersectionObserver' in window) {
+  const scenes = [...document.querySelectorAll('.scene')];
+  const variants = [[1.005,.997,-.28],[.997,1.006,.24],[1.006,.998,.20],[.998,1.005,-.23],[1.004,.996,.30],[.996,1.004,-.20]];
+  const previous = new WeakMap();
+  function vary(el) {
+    const choices = variants.map((_,i)=>i).filter(i=>i!==previous.get(el));
+    const pick = choices[Math.floor(Math.random()*choices.length)];
+    previous.set(el,pick);
+    const [sx,sy,angle] = variants[pick];
+    const strength = el.matches('.reveal') ? 1 : .65;
+    const dx = (sx-1)*strength, dy = (sy-1)*strength, tilt = angle*strength;
+    el.style.setProperty('--fluid-stretch', `${1+dx} ${1+dy}`);
+    el.style.setProperty('--fluid-tilt', `${tilt}deg`);
+    el.style.setProperty('--fluid-recoil', `${1-dx*.42} ${1-dy*.42}`);
+    el.style.setProperty('--fluid-reverse', `${-tilt*.42}deg`);
   }
-  const entryObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) replay(entry.target);
-  }, {threshold: 0});
-  const rearmObserver = new IntersectionObserver(entries => {
+  const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) continue;
-      const state = states.get(entry.target);
-      state.armed = true;
-      if (state.animation) { state.animation.cancel(); state.animation = null; }
+      const scene = entry.target;
+      if (!entry.isIntersecting || entry.intersectionRatio === 0) {
+        scene.classList.remove('visible');
+        continue;
+      }
+      if (scene.classList.contains('visible')) continue;
+      scene.querySelectorAll('.reveal, .scrapbook .shot, .feature-grid article, .filmstrip .shot, .love-gallery .shot, .lunaxy-showcase .shot, .love-preview .shot, .love-preview figure').forEach(vary);
+      scene.classList.add('visible');
     }
-  }, {rootMargin: '80px 0px 80px 0px', threshold: 0});
-  groups.forEach(el => {
-    entryObserver.observe(el);
-    rearmObserver.observe(el);
-  });
-  reducedMotion.addEventListener('change', () => {
-    for (const state of states.values()) {
-      if (state.animation) state.animation.cancel();
-      state.animation = null;
-      state.armed = true;
-    }
-  });
+  }, {threshold: [0,.16]});
+  document.body.classList.add('animated');
+  scenes.forEach(scene=>observer.observe(scene));
 }
 
 const tabs = document.querySelectorAll('.tabs button');
