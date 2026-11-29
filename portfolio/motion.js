@@ -43,14 +43,14 @@ setInterval(() => {
 // Original chapter-level reveal, with a tiny varied liquid finish.
 if ('IntersectionObserver' in window) {
   const scenes = [...document.querySelectorAll('.scene')];
-  const variants = [[1.005,.997,-.28],[.997,1.006,.24],[1.006,.998,.20],[.998,1.005,-.23],[1.004,.996,.30],[.996,1.004,-.20]];
+  const variants = [[1.0015,.9992,-.055],[.9993,1.0015,.045],[1.0012,.9994,.05],[.9992,1.0013,-.04],[1.0011,.9993,.06],[.9994,1.0012,-.05]];
   const previous = new WeakMap();
   function vary(el) {
     const choices = variants.map((_,i)=>i).filter(i=>i!==previous.get(el));
     const pick = choices[Math.floor(Math.random()*choices.length)];
     previous.set(el,pick);
     const [sx,sy,angle] = variants[pick];
-    const strength = el.matches('.reveal') ? 1 : .65;
+    const strength = 1;
     const dx = (sx-1)*strength, dy = (sy-1)*strength, tilt = angle*strength;
     el.style.setProperty('--fluid-stretch', `${1+dx} ${1+dy}`);
     el.style.setProperty('--fluid-tilt', `${tilt}deg`);
@@ -65,7 +65,7 @@ if ('IntersectionObserver' in window) {
         continue;
       }
       if (scene.classList.contains('visible')) continue;
-      scene.querySelectorAll('.reveal, .scrapbook .shot, .feature-grid article, .filmstrip .shot, .love-gallery .shot, .lunaxy-showcase .shot, .love-preview .shot, .love-preview figure').forEach(vary);
+      scene.querySelectorAll('.scrapbook .shot, .feature-grid article, .filmstrip .shot, .love-gallery .shot, .lunaxy-showcase .shot, .love-preview .shot, .love-preview figure').forEach(vary);
       scene.classList.add('visible');
     }
   }, {threshold: [0,.16]});
