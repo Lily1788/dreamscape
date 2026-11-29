@@ -83,38 +83,3 @@ gallery.querySelector('.close').addEventListener('click', () => gallery.close())
 gallery.addEventListener('click', event => {
   if (event.target === gallery) gallery.close();
 });
-
-// Switch to the new real screenshots only after both assets are available.
-// The previous screenshots remain functional while assets are being uploaded.
-(async () => {
-  const items = [
-    {src:'assets/lunaxy-real-home.webp', label:'首页 · 最近播放与私人电台', alt:'Lunaxy Music 真实首页'},
-    {src:'assets/lunaxy-real-player.webp', label:'播放页 · 星空黑胶', alt:'Lunaxy Music 真实黑胶播放页'}
-  ];
-  const loaded = await Promise.all(items.map(item => new Promise(resolve => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = item.src;
-  })));
-  if (loaded.some(image => !image)) return;
-  document.querySelectorAll('.lunaxy-showcase .shot').forEach((shot, index) => {
-    const item = items[index];
-    if (!item) return;
-    const img = shot.querySelector('img');
-    img.src = item.src; img.alt = item.alt;
-    img.width = loaded[index].naturalWidth; img.height = loaded[index].naturalHeight;
-    shot.href = item.src;
-    shot.querySelector('span').textContent = item.label;
-  });
-  const thumb = document.querySelector('.cover.music .thumb');
-  if (!thumb) return;
-  const pair = document.createElement('div');
-  pair.className = 'real-cover-pair';
-  for (const item of items) {
-    const img = document.createElement('img');
-    img.src = item.src; img.alt = item.alt;
-    pair.append(img);
-  }
-  thumb.replaceChildren(pair);
-})();
