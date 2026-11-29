@@ -48,3 +48,36 @@ dialog{margin:auto;width:min(91vw,510px);max-height:88svh;padding:clamp(22px,5vw
 .lunaxy-showcase .shot{padding:5px;border:1px solid #fff;border-radius:clamp(12px,2.5vw,24px);color:#f5edff;background:#161129}
 .lunaxy-showcase img{height:auto;aspect-ratio:720/1560}
 .lunaxy-showcase .shot:nth-child(2){margin-top:clamp(10px,3vw,32px)}
+
+
+/* Portfolio refinement: touch physics, fluid section entry, continuous color. */
+html{scroll-snap-type:none}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+a:focus-visible,button:focus-visible{outline:2px solid #906184;outline-offset:4px}
+.coverTitle svg{display:none}
+.cover,.action,.pet,.next,.close,.browser-shot,.scene .shot{transition:transform .38s cubic-bezier(.2,.8,.25,1.25),background .22s ease,scale .38s cubic-bezier(.2,.8,.25,1.25),translate .38s cubic-bezier(.2,.8,.25,1.25);transform-origin:50% 65%}
+.cover:hover{transform:translateY(-2px)}
+.cover:active,.action:active,.pet:active,.next:active,.close:active,.browser-shot:active,.scene .shot:active{translate:0 4px;scale:.975 .965;transition-duration:.105s;transition-timing-function:cubic-bezier(.2,.75,.25,1)}
+.cover:active{transform:none}
+@media(hover:none){.cover:hover{transform:none;background:#ffffff8c}.scene .shot:hover{transform:none}.scrapbook .shot:hover{transform:rotate(-6deg)}.scrapbook .shot:nth-of-type(2):hover{transform:translateY(6%) rotate(6deg)}}
+.hero,.scene{position:relative;isolation:isolate}
+.hero{--previous:#fff1f2;--fade:#fff1f2}
+.scene.diary{--previous:#fff1f2}
+.scene.music{--previous:#fff1e8}
+.scene.motion{--previous:#f8e9ff}
+.scene.dream{--previous:#fff0e0}
+.scene.love{--previous:#f7edff}
+.scene{background:radial-gradient(ellipse at 76% 60%,var(--wash),transparent 63%),linear-gradient(to bottom,var(--previous) 0%,var(--fade) 17%,var(--fade) 100%)}
+.animated .scene:not(.visible) .reveal{opacity:1;transform:none}
+.animated .scene .reveal{transition:none}
+.animated .scene.visible .reveal{animation:fluid-rise .88s cubic-bezier(.22,.75,.25,1) both;transform-origin:50% 85%}
+.animated .scene.visible .reveal:nth-child(2){animation-delay:.08s}
+.animated .scene.visible .reveal:nth-child(3){animation-delay:.13s}
+@keyframes fluid-rise{0%{opacity:0;transform:translateY(32px) scale(.985,.97)}46%{opacity:1;transform:translateY(-3px) scale(.989,1.025)}66%{transform:translateY(1.5px) scale(1.008,.991)}82%{transform:translateY(-.5px) scale(.997,1.004)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.animated .scene.visible :is(.scrapbook .shot,.feature-grid article,.love-gallery .shot,.filmstrip .shot){animation:none}
+.lunaxy-showcase img{aspect-ratio:auto;object-fit:contain}
+.cover.music .thumb:has(.real-cover-pair){display:flex;align-items:stretch;justify-content:center;background:#0a080f;gap:4px;padding:0 12%}
+.real-cover-pair{display:flex;width:100%;gap:5px;justify-content:center;overflow:hidden}
+.cover.music .thumb .real-cover-pair img{width:calc(50% - 3px);height:auto;object-fit:cover;object-position:center 18%;min-height:100%}
+@media(prefers-reduced-motion:reduce){.animated .scene.visible .reveal{animation:none!important}.cover:active,.action:active,.pet:active,.next:active,.close:active,.browser-shot:active,.scene .shot:active{translate:none;scale:1}}
