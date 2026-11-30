@@ -1,8 +1,10 @@
 # Portfolio versions
 
-- `/portfolio/`: current release (V3).
+- `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
 - `/portfolio/v3/`: frozen V3, special multi-direction cover opening, five staggered project cards, mobile viewport-aware triggering, all V2 project-section motion retained. No liquid distortion.
 
-Each version has independent HTML, CSS, JS and assets. Future versions must not alter previous directories. Update the unversioned entry to the current release.
+Each version has independent HTML, CSS, JS and assets. Future releases must use a new version directory (e.g. `/portfolio/v4/`) and a unique Pages URL. Never alter previous published directories, their dependencies, or the already-shared unversioned entry; never redirect historical URLs to the newest version. If a version index or a live alias is explicitly requested, use a separate path. The old instruction to update the unversioned entry to the current release is revoked.
+
+Global rule: FMV `FMV-WEB-RELEASE-IMMUTABLE-001`, `design/web/release-version-contract.md`. Before each release, compare historical Git tree identities and verify old and new Pages URLs independently.
