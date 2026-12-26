@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>下载 Lunaxy Music</title>
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;color:#4c3d4a;background:radial-gradient(ellipse at 90% 0%,#e8e1ff,transparent 63%),linear-gradient(145deg,#fff7ec,#ffe9ee);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{width:min(88vw,440px);padding:32px 8px;text-align:center}h1{font-size:clamp(25px,6vw,34px);line-height:1.2;margin:0 0 10px}p{margin:0;color:#706472}.arrow{position:fixed;top:max(18px,env(safe-area-inset-top));right:20px;width:78px;height:90px;color:#715d8b;pointer-events:none}.arrow path{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}a{color:#5c4e8c;text-underline-offset:4px}small{display:block;margin-top:18px;color:#8a7e8b}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<svg id="guide-arrow" class="arrow" viewBox="0 0 80 90" aria-hidden="true" hidden><path d="M9 81C41 73 59 45 65 8m-19 15L65 8l8 22"/></svg>
+<main><h1>Lunaxy Music</h1><p id="guide" hidden>请点右上角「···」选择<strong>在浏览器打开</strong>。<br>打开后会自动下载，无需再点一次。</p><p id="starting" role="status">正在开始下载…</p><small id="fallback" hidden>若没有自动下载，<a href="https://github.com/C666249/LunaxyMusic/releases/download/lunaxy-stable-1772/LunaxyMusic-Stable-1772.apk">点击这里直接下载</a>。</small><noscript><p><a href="https://github.com/C666249/LunaxyMusic/releases/download/lunaxy-stable-1772/LunaxyMusic-Stable-1772.apk">下载 Android APK</a></p></noscript></main>
+<script>
+(()=>{const url="https://github.com/C666249/LunaxyMusic/releases/download/lunaxy-stable-1772/LunaxyMusic-Stable-1772.apk",embedded=/MicroMessenger|QQ\/|Weibo|AlipayClient|DingTalk|Lark|BytedanceWebview/i.test(navigator.userAgent);
+ if(embedded){document.getElementById('guide').hidden=false;document.getElementById('guide-arrow').hidden=false;document.getElementById('starting').hidden=true;return}
+ // The same handoff URL is opened by the OS browser. A direct top-level navigation requests the APK.
+ setTimeout(()=>{document.getElementById('fallback').hidden=false},2600);
+ window.location.replace(url);
+})();
+</script>
+</body></html>

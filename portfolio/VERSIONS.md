@@ -3,6 +3,7 @@
 - `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v21/`: mobile carousel previous/next controls are bare chevrons placed near viewport edges; 44×48px invisible hit targets, desktop and download behavior unchanged.
 - `/portfolio/v20/`: V15 visual baseline restored; APK icons use direct links in regular browsers, native-browser handoff with automatic APK navigation in embedded browsers, no download modal. Historical pages unchanged.
 - `/portfolio/v19/`: softened low-saturation sky-blue pointer light, slightly deeper than V15; V18 compact radial size and card shadows retained.
 - `/portfolio/v18/`: V17 focused radial cyan glow plus soft layered elevation on all five fan cards; retains the unclipped carousel geometry and clear cover artwork.
