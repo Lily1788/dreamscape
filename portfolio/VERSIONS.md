@@ -3,6 +3,7 @@
 - `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v16/`: V15 layout and pale moving field retained; focused cyan-blue pointer light (RGB 0,166,248) with a compact luminous core and soft outer falloff; tighter tracking, no contours or click ripple.
 - `/portfolio/v15/`: lighter pastel field, irregular drifting lobes and more evident movement; diffuse sky-blue pointer glow mixed into field. Retains V14 layout.
 - `/portfolio/v14/`: continuous two-color flowing background, localized inverse domain warp and pointer velocity advection; no contour lines or separate halo; Dreamscape GitHub button restored.
 - `/portfolio/v13/`: Canvas2D marching-squares compatibility renderer for the same local flux field when WebGL2 is unavailable; V12 design retained.
