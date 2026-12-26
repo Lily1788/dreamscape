@@ -3,6 +3,7 @@
 - `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v13/`: Canvas2D marching-squares compatibility renderer for the same local flux field when WebGL2 is unavailable; V12 design retained.
 - `/portfolio/v12/`: original local WebGL2 flux contours, theme-tinted responsive halo, low-motion fallback; smaller inline action icons appended to left-aligned descriptions.
 - `/portfolio/v11/`: soft ivory pointer-follow light behind content (mouse only); interactive letter uses direct experience link icon in carousel and section.
 - `/portfolio/v10/`: continuous editorial scroll, two-color defocused light fields; condensed Lunaxy two-part case with authentic cropped V166 test chat screenshot; actions aligned with project copy.
