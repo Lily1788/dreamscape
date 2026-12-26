@@ -3,6 +3,7 @@
 - `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v6/`: 2.5-second autoplay, depth-of-field blur without translucent dark stacking; unclipped fan geometry; restored original avatar poses, slower caption bounce.
 - `/portfolio/v5/`: physical cyclic fan gallery, auto/manual rotation, contextual project actions and reactive character rig.
 - `/portfolio/v4/`: five paired download/GitHub SVG actions, public diary demo, app-browser fallback, independent frozen resources.
 - `/portfolio/v3/`: frozen V3, special multi-direction cover opening, five staggered project cards, mobile viewport-aware triggering, all V2 project-section motion retained. No liquid distortion.
