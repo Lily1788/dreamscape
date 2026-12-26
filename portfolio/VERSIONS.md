@@ -1,6 +1,6 @@
 # Portfolio versions
 
-- `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
+- `/portfolio/`: permanent public entry (shared in the PDF), explicitly promoted to V21 on 2026-12-27 at the owner's request. Keep pinned to V21 until the owner explicitly requests another promotion.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
 - `/portfolio/v21/`: mobile carousel previous/next controls are bare chevrons placed near viewport edges; 44×48px invisible hit targets, desktop and download behavior unchanged.
@@ -23,6 +23,6 @@
 - `/portfolio/v4/`: five paired download/GitHub SVG actions, public diary demo, app-browser fallback, independent frozen resources.
 - `/portfolio/v3/`: frozen V3, special multi-direction cover opening, five staggered project cards, mobile viewport-aware triggering, all V2 project-section motion retained. No liquid distortion.
 
-Each version has independent HTML, CSS, JS and assets. Future releases must use a new version directory (e.g. `/portfolio/v4/`) and a unique Pages URL. Never alter previous published directories, their dependencies, or the already-shared unversioned entry; never redirect historical URLs to the newest version. If a version index or a live alias is explicitly requested, use a separate path. The old instruction to update the unversioned entry to the current release is revoked.
+Each version has independent HTML, CSS, JS and assets. Future releases must use a new version directory (e.g. `/portfolio/v4/`) and a unique Pages URL. Never alter numbered published directories or their dependencies, and never redirect historical version URLs. The unversioned `/portfolio/` entry is the owner's permanent shared URL; promote a numbered version to it only on the owner's explicit approval, preserving all numbered versions. It is currently pinned to V21.
 
 Global rule: FMV `FMV-WEB-RELEASE-IMMUTABLE-001`, `design/web/release-version-contract.md`. Before each release, compare historical Git tree identities and verify old and new Pages URLs independently.
