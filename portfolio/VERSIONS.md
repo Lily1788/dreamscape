@@ -3,6 +3,7 @@
 - `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v8/`: V7 product case retained; 440 ms sine-wave letter motion, 68 ms phase stagger, ±5° centered rotation.
 - `/portfolio/v7/`: three-section Lunaxy editorial case study, new user-supplied screenshots, historical V166 test results with caveats, centered project actions.
 - `/portfolio/v6/`: 2.5-second autoplay, depth-of-field blur without translucent dark stacking; unclipped fan geometry; restored original avatar poses, slower caption bounce.
 - `/portfolio/v5/`: physical cyclic fan gallery, auto/manual rotation, contextual project actions and reactive character rig.
