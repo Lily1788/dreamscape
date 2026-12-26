@@ -3,6 +3,7 @@
 - `/portfolio/`: existing shared entry, pinned to the present V3-era portfolio (including its existing visitor-access fixes). Do not repoint it to subsequent versions.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v7/`: three-section Lunaxy editorial case study, new user-supplied screenshots, historical V166 test results with caveats, centered project actions.
 - `/portfolio/v6/`: 2.5-second autoplay, depth-of-field blur without translucent dark stacking; unclipped fan geometry; restored original avatar poses, slower caption bounce.
 - `/portfolio/v5/`: physical cyclic fan gallery, auto/manual rotation, contextual project actions and reactive character rig.
 - `/portfolio/v4/`: five paired download/GitHub SVG actions, public diary demo, app-browser fallback, independent frozen resources.
