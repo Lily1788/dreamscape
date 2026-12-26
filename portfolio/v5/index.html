@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#fff0ed">
 <title>练欣怡　Lily · 产品作品集</title>
 <meta name="description" content="练欣怡 Lily 的产品作品集，收录安卓应用、交互动效和实时手势网页。">
-<link rel="stylesheet" href="styles.css?v=v5">
+<link rel="stylesheet" href="styles.css?v=v5-fit">
 <script defer src="motion.js?v=v5"></script>
 <meta name="robots" content="noindex, nofollow"></head>
 <body>
 <main>
 <section class="hero" id="home" aria-labelledby="hero-title">
-<header><a href="#home">练欣怡　Lily</a><a href="#diary">浏览作品</a></header>
+<header><a href="#home">练欣怡　Lily</a><a href="#work-gallery">浏览作品</a></header>
 <div class="heroInner">
 <div class="intro"><p class="kind">中山大学 · 经济学</p><h1 id="hero-title">个人作品集</h1><p>我用 AI 协作，把产品点子做成能上手体验的 App 和交互网页。这里包含我的独立作品、共同项目与合作展示项目。</p></div>
 <button id="pet" class="pet pet-v5" type="button" aria-haspopup="dialog" aria-controls="profile" aria-label="点击认识我">
@@ -25,7 +25,7 @@
 <g id="pet-book" opacity="0" stroke-linecap="round" stroke-linejoin="round"><path d="M84 398Q117 389 147 412Q177 391 211 399L204 458Q173 452 147 470Q118 455 91 460Z" fill="#b296d2" stroke="#9a83bb" stroke-width="2.3"/><path d="M91 402Q120 394 147 416Q176 396 204 402L198 450Q172 446 147 464Q119 449 96 452Z" fill="#fffaf4"/><path d="M147 416V463M103 411l31 13m-29-3 28 12m31-9 28-12m-28 22 26-10" stroke="#b8a8c1" stroke-width="2" fill="none"/><circle cx="94" cy="449" r="7" fill="#edb5a0"/><circle cx="202" cy="448" r="7" fill="#edb5a0"/></g>
 </svg></div><span class="pet-caption" aria-hidden="true"><b>点</b><b>击</b><b>认</b><b>识</b><b>我</b></span></button>
 </div>
-<section class="work-gallery" aria-label="精选作品画廊"><div class="gallery-top"><p class="eyebrow">SELECTED WORK / 01—05</p><button class="rotation-toggle" id="rotation-toggle" aria-label="暂停自动轮播" title="暂停自动轮播" type="button"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
+<section id="work-gallery" class="work-gallery" aria-label="精选作品画廊"><div class="gallery-top"><p class="eyebrow">SELECTED WORK / 01—05</p><button class="rotation-toggle" id="rotation-toggle" aria-label="暂停自动轮播" title="暂停自动轮播" type="button"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
 <div id="fan-stage" class="fan-stage" tabindex="0" aria-roledescription="作品旋转画廊" aria-label="左右滑动或按方向键切换作品"><div id="fan-stack" class="fan-stack"><button type="button" class="fan-card fan-diary" data-index="0" aria-label="朝夕日记，Android · 双人日记"><div class="fan-image"><div class="fan-pair"><img src="assets/diary-trail.jpg" alt="心情日历" width="936" height="2048"><img src="assets/diary-calendar.jpg" alt="今日足迹" width="936" height="2048"></div></div></button><button type="button" class="fan-card fan-music" data-index="1" aria-label="Lunaxy Music，Android · 音乐播放器"><div class="fan-image"><div class="fan-pair"><img src="assets/lunaxy-real-home.webp" alt="真实首页" width="702" height="1423"><img src="assets/lunaxy-real-player.webp" alt="真实播放页" width="702" height="1423"></div></div></button><button type="button" class="fan-card fan-motion" data-index="2" aria-label="FMV 动效库，Web · 交互动效"><div class="fan-image"><img src="assets/fmv-playground.webp" alt="FMV 交互动效实验室"></div></button><button type="button" class="fan-card fan-dream" data-index="3" aria-label="Dreamscape AR，Web · 实时手势"><div class="fan-image"><img src="assets/dream-cover.webp" alt="Dreamscape AR 灵感视频画面"><small class="image-credit">灵感参考画面</small></div></button><button type="button" class="fan-card fan-love" data-index="4" aria-label="互动情书，Web · 实时手势"><div class="fan-image"><img src="assets/love-home.webp" alt="互动情书首页"></div></button></div><button type="button" class="fan-arrow fan-prev" aria-label="上一个作品"><svg viewBox="0 0 24 24" width="22" height="22"><path d="m14 5-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button type="button" class="fan-arrow fan-next" aria-label="下一个作品"><svg viewBox="0 0 24 24" width="22" height="22"><path d="m10 5 7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button></div>
 <div class="fan-caption"><p id="fan-kind" class="fan-kind"></p><h2 id="fan-title"></h2><p id="fan-description"></p><div id="fan-actions" class="fan-actions"></div><div id="fan-dots" class="fan-dots" aria-label="选择作品"></div></div>
 <div class="sr-only" id="fan-announcement" role="status"></div></section>
