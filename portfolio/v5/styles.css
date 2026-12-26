@@ -175,3 +175,24 @@ html{scroll-snap-type:none}
 @media(max-width:360px){.heroInner{grid-template-columns:minmax(0,1fr) 79px}.pet-frame{width:73px}.pet-v5 .pet-caption{font-size:.63rem}.fan-stage{height:240px}.fan-arrow{width:34px;height:34px}.fan-card{width:67%}}
 @media(prefers-reduced-motion:reduce){.fan-type-char{opacity:1;transform:none;animation:none}.fan-card,.fan-dots button::after,.pupil,#pet-eyes{transition:none!important}.pet-v5 *{animation:none!important}}
 #sprite-pose{opacity:0;pointer-events:none}
+
+/* Final viewport-budget polish: keep the title, cards and actions inside a normal first screen where possible. */
+@media(min-width:761px){
+ .hero{padding-bottom:23px}
+ .heroInner{padding:14px 0 14px;gap:30px}
+ .hero .intro h1{font-size:clamp(3rem,5.9vw,5rem)}
+ .pet-frame{width:clamp(82px,10.1svh,115px)}
+ .gallery-top{padding-top:3px}
+ .fan-stage{height:clamp(238px,35svh,365px)}
+ .fan-caption{min-height:176px;padding:0 10px 3px;gap:2px}
+ .fan-caption h2{font-size:clamp(1.9rem,4.1vw,3.25rem)}
+ .fan-caption #fan-description{min-height:1.75em;margin:2px 0 0}
+}
+@media(max-width:760px){
+ .hero{padding-bottom:19px}
+ .heroInner{padding:15px 0 12px}
+ .pet-frame{width:clamp(75px,21vw,104px)}
+ .fan-stage{height:clamp(214px,36svh,310px)}
+ .fan-caption{min-height:176px;gap:2px;padding-bottom:3px}
+ .fan-caption #fan-description{min-height:2em}
+}
