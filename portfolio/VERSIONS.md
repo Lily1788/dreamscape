@@ -3,6 +3,7 @@
 - `/portfolio/`: permanent public entry (shared in the PDF), explicitly promoted to V21 on 2026-12-27 at the owner's request. Keep pinned to V21 until the owner explicitly requests another promotion.
 - `/portfolio/v1/`: frozen V1, pure chapter-level fade-and-rise + staggered entry.
 - `/portfolio/v2/`: frozen V2, individual viewport-triggered, slower vertical/horizontal reveals.
+- `/portfolio/v22/`: adds authentic Lunaxy Agent screenshot and concise tool-loop architecture case; preserves V21 design, mobile controls and download behavior.
 - `/portfolio/v21/`: mobile carousel previous/next controls are bare chevrons placed near viewport edges; 44×48px invisible hit targets, desktop and download behavior unchanged.
 - `/portfolio/v20/`: V15 visual baseline restored; APK icons use direct links in regular browsers, native-browser handoff with automatic APK navigation in embedded browsers, no download modal. Historical pages unchanged.
 - `/portfolio/v19/`: softened low-saturation sky-blue pointer light, slightly deeper than V15; V18 compact radial size and card shadows retained.
