@@ -401,3 +401,23 @@ main.flow-light-ready .hero::before,main.flow-light-ready .scene:not(.music)::be
  .fan-next{right:-17px;justify-content:flex-end;padding:0 max(7px,env(safe-area-inset-right)) 0 0}
  .fan-arrow svg{width:22px;height:22px;flex:none}
 }
+
+/* V22: preserve the V21 visual system; give the real Agent evidence its own editorial row. */
+.luna-agent-case{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:center;gap:clamp(18px,5vw,64px);padding-top:clamp(18px,3vw,34px);border-top:1px solid #b3a1be6e;min-width:0}
+.luna-agent-case .luna-agent-shot{justify-self:center;width:100%;max-width:250px}
+.luna-agent-case .luna-agent-shot img{width:auto;max-width:100%;max-height:min(54svh,470px);height:auto;display:block}
+.scene.music .luna-agent-copy{text-align:left;min-width:0}
+.luna-agent-copy .kind{margin:0 0 8px}
+.luna-agent-copy h3{font-size:clamp(1.47rem,2.8vw,2.2rem);line-height:1.25;letter-spacing:-.035em;color:#514391;margin:0 0 10px}
+.luna-agent-copy .luna-beta{vertical-align:middle;font-weight:500}
+.luna-agent-lead,.luna-agent-desc{font-size:.95rem;line-height:1.68;color:#624e66;margin:0 0 12px}
+.luna-agent-loop{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:14px 0;color:#65578c;font-size:.78rem;font-weight:640}
+.luna-agent-loop span{padding:.43em .65em;border:1px solid #a99bc76e;border-radius:20px;background:#fff8}
+.luna-agent-loop i{font-style:normal;color:#8577a7}
+.luna-agent-proof{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:3px;border-top:1px solid #b4a6c240;padding:12px 0 0;color:#514391}
+.luna-agent-proof strong{font-size:1.5rem;letter-spacing:-.045em}
+.luna-agent-proof span{font-weight:690;font-size:.86rem}
+.luna-agent-proof small{flex:0 0 100%;color:#695c75;line-height:1.6;font-size:.75rem}
+.luna-agent-ref{margin:8px 0 0;font-size:.8rem}
+.luna-agent-ref a{color:#514391;font-weight:680;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:760px){.luna-agent-case{grid-template-columns:minmax(0,1fr);gap:18px}.luna-agent-case .luna-agent-shot img{max-height:430px}.luna-agent-case .luna-agent-shot{width:min(100%,260px)}.luna-agent-loop{gap:5px;font-size:.76rem}.luna-agent-copy h3{font-size:1.5rem}.luna-agent-copy .kind{margin-top:0}}
